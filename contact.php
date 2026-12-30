@@ -61,13 +61,14 @@ CSS;
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
 
           <!-- Left side: Detail panels -->
+          <?php require_once __DIR__ . '/includes/content.php'; ?>
           <div class="lg:col-span-5 flex flex-col gap-5">
             <h2 class="font-headings text-2xl sm:text-3xl font-bold text-text-primary mb-2">
               Connect Directly
             </h2>
 
             <!-- Phone Contact Card -->
-            <a href="tel:<?php require_once __DIR__ . '/includes/content.php'; echo htmlspecialchars(phone_tel()); ?>"
+            <a href="tel:<?php echo htmlspecialchars(phone_tel()); ?>"
               class="group flex items-start gap-4 p-5 rounded-2xl border border-slate-200 bg-white/80 hover:border-primary/30 hover:bg-white/80 transition-all duration-300">
               <div
                 class="p-3 bg-primary/10 border border-primary/20 rounded-xl text-primary group-hover:scale-105 transition-transform duration-300">
@@ -81,11 +82,7 @@ CSS;
             </a>
 
             <!-- Email Contact Card -->
-            <?php
-            require_once __DIR__ . '/includes/content.php';
-            $siteEmail = setting('email', 'info@digitalcreatorss.com');
-            ?>
-            <a href="mailto:<?php echo htmlspecialchars($siteEmail); ?>"
+            <a href="mailto:<?php echo htmlspecialchars(site_email()); ?>"
               class="group flex items-start gap-4 p-5 rounded-2xl border border-slate-200 bg-white/80 hover:border-primary/30 hover:bg-white/80 transition-all duration-300">
               <div
                 class="p-3 bg-primary/10 border border-primary/20 rounded-xl text-primary group-hover:scale-105 transition-transform duration-300">
@@ -95,7 +92,7 @@ CSS;
                 <span class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Email
                   Query</span>
                 <span
-                  class="text-base font-semibold text-text-primary group-hover:text-primary transition-colors"><?php echo htmlspecialchars($siteEmail); ?></span>
+                  class="text-base font-semibold text-text-primary group-hover:text-primary transition-colors"><?php echo htmlspecialchars(site_email()); ?></span>
               </div>
             </a>
 
@@ -107,7 +104,7 @@ CSS;
               <div>
                 <span class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Office
                   Location</span>
-                <span class="text-base font-semibold text-text-primary">C-84, C Block, Sec-2, Noida, Uttar Pardesh</span>
+                <span class="text-base font-semibold text-text-primary"><?php echo htmlspecialchars(site_address()); ?></span>
               </div>
             </div>
 
@@ -166,7 +163,7 @@ CSS;
                   <!-- Phone Number -->
                   <div class="flex flex-col gap-1.5">
                     <label for="form-phone" class="text-[10px] font-bold text-text-secondary uppercase tracking-wider">Phone Number</label>
-                    <input type="tel" name="phone" id="form-phone" placeholder="+91 9999086431"
+                    <input type="tel" name="phone" id="form-phone" placeholder="<?php echo htmlspecialchars(phones_display()); ?>"
                       class="w-full px-4 py-3 bg-slate-50 border border-slate-200 focus:border-primary/50 focus:bg-white rounded-xl font-body text-sm text-text-primary placeholder:text-slate-500 focus:outline-none transition-all duration-300" />
                     <span id="error-phone" class="text-xs text-red-400 mt-1 font-semibold hidden items-center gap-1">
                       <i data-lucide="alert-circle" class="w-3 h-3"></i> <span>Phone Number is required</span>

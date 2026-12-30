@@ -1,4 +1,5 @@
-﻿<!-- Contact Popup Modal Component -->
+﻿<?php require_once __DIR__ . '/../includes/content.php'; ?>
+<!-- Contact Popup Modal Component -->
 <div id="contact-popup-modal"
   class="fixed inset-0 z-[99999] opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center p-3 sm:p-5">
   <!-- Backdrop Overlay -->
@@ -22,7 +23,7 @@
 
         <div class="flex flex-col gap-5">
           <!-- Phone Numbers -->
-          <a href="tel:<?php require_once __DIR__ . '/../includes/content.php'; echo htmlspecialchars(phone_tel()); ?>" class="group flex items-start gap-4">
+          <a href="tel:<?php echo htmlspecialchars(phone_tel()); ?>" class="group flex items-start gap-4">
             <div
               class="p-2.5 bg-slate-100 border border-slate-300 rounded-xl group-hover:scale-105 transition-transform duration-300">
               <i data-lucide="phone" class="w-4 h-4 text-text-primary"></i>
@@ -34,10 +35,7 @@
           </a>
 
           <!-- Email Address -->
-          <?php
-          require_once __DIR__ . '/../includes/content.php';
-          $popupEmail = setting('email', 'info@digitalcreatorss.com');
-          ?>
+          <?php $popupEmail = site_email(); ?>
           <a href="mailto:<?php echo htmlspecialchars($popupEmail); ?>" class="group flex items-start gap-4">
             <div
               class="p-2.5 bg-slate-100 border border-slate-300 rounded-xl group-hover:scale-105 transition-transform duration-300">

@@ -18,7 +18,7 @@ $isCelebrate = ($ny['phase'] ?? '') === 'celebrate';
     <div class="dc-ny-modal-backdrop" aria-hidden="true"></div>
     <div class="dc-ny-modal-card<?php echo $isCelebrate ? ' is-celebrate' : ''; ?>">
       <div class="dc-ny-panel-shine" aria-hidden="true"></div>
-      <button type="button" id="dc-ny-close" class="dc-ny-icon-btn dc-ny-icon-btn-close" aria-label="Close and show countdown in header">×</button>
+      <button type="button" id="dc-ny-close" class="dc-ny-icon-btn dc-ny-icon-btn-close" aria-label="Close">×</button>
 
       <p class="dc-ny-eyebrow">
         <span class="dc-ny-spark" aria-hidden="true"></span>
@@ -57,7 +57,8 @@ $isCelebrate = ($ny['phase'] ?? '') === 'celebrate';
 
       <div class="dc-ny-actions">
         <button type="button" id="dc-ny-celebrate" class="dc-ny-celebrate-btn">
-          <?php echo $isCelebrate ? 'Celebrate with confetti' : 'Launch confetti'; ?>
+          <span class="dc-ny-celebrate-icon" aria-hidden="true"></span>
+          <span id="dc-ny-celebrate-label"><?php echo $isCelebrate ? 'Celebrate' : 'Send confetti'; ?></span>
         </button>
         <a href="contact.php" class="dc-ny-link-btn">Start a project in <?php echo htmlspecialchars($ny['year'], ENT_QUOTES, 'UTF-8'); ?></a>
       </div>

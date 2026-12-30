@@ -4,8 +4,8 @@ require_once __DIR__ . '/../includes/product_platforms.php';
 $dcSmartbizUrl = (dc_platform_by_id('smartbiz')['url'] ?? 'https://smartbiz.digitalcreatorss.com/');
 $dcWhatsappPortalUrl = (dc_platform_by_id('whatsapp')['url'] ?? 'https://whatsapp.digitalcreatorss.com/');
 $footerServices = array_slice(get_services(), 0, 6);
-$email = setting('email', 'info@digitalcreatorss.com');
-$address = setting('address', 'C-84, C Block, Sec-2, Noida, Uttar Pradesh');
+$email = site_email();
+$address = site_address();
 $whatsapp = whatsapp_number();
 
 $quickLinks = [

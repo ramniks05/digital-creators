@@ -3,6 +3,22 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/phone_utils.php';
 
+function site_contact_public_config(): array
+{
+    static $pub = null;
+    if ($pub === null) {
+        $config = require __DIR__ . '/config.php';
+        $pub = $config['public_contact'] ?? [];
+    }
+
+    return $pub;
+}
+
+function site_contact_use_canonical_only(): bool
+{
+    return !empty(site_contact_public_config()['use_canonical_only']);
+}
+
 /**
  * Public wa.me / tel digits only (no Meta Graph API).
  */
@@ -13,9 +29,15 @@ function public_whatsapp_chat_digits(): string
         return $resolved;
     }
 
-    $config = require __DIR__ . '/config.php';
-    $pub = $config['public_contact'] ?? [];
-    $override = trim((string) ($pub['whatsapp_number'] ?? getenv('WHATSAPP_PUBLIC_NUMBER') ?: ''));
+    if (site_contact_use_canonical_only()) {
+        require_once __DIR__ . '/site_contact_canonical.php';
+        $resolved = phone_normalize_digits((string) dc_site_contact_canonical()['whatsapp']);
+
+        return $resolved;
+    }
+
+    $pub = site_contact_public_config();
+    $override = trim((string) ($pub['whatsapp_number'] ?? ''));
     if ($override !== '') {
         $resolved = phone_normalize_digits($override);
 

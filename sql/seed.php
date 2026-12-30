@@ -56,16 +56,13 @@ $pdo->prepare('INSERT INTO admins (username, password_hash) VALUES (?, ?)')->exe
 echo "Admin user: {$adminUser} / {$adminPass}\n";
 echo "Save this password now; it is not stored in plain text.\n";
 
-$settings = [
-    'phone_1' => '+91-8368142191',
-    'phone_2' => '',
-    'email' => 'info@digitalcreatorss.com',
-    'address' => 'C-84, C Block, Sec-2, Noida, Uttar Pardesh',
-    'whatsapp' => '918368142191',
+require_once dirname(__DIR__) . '/includes/site_contact_canonical.php';
+
+$settings = array_merge(dc_site_contact_canonical(), [
     'platform_smartbiz_url' => 'https://smartbiz.digitalcreatorss.com/',
     'platform_whatsapp_url' => 'https://whatsapp.digitalcreatorss.com/',
     'footer_blurb' => 'We engineer high-performance web applications, cloud hosting, and managed server infrastructure that keeps your business online and scalable.',
-];
+]);
 $insSet = $pdo->prepare('INSERT INTO settings (setting_key, setting_value) VALUES (?, ?)');
 foreach ($settings as $k => $v) {
     $insSet->execute([$k, $v]);

@@ -1,7 +1,5 @@
 ﻿
 <?php
-  require_once __DIR__ . '/../includes/new_year.php';
-  $dcNyCampaign = dc_new_year_show_widget();
   // Detect active page for nav highlighting
   $current_uri = $_SERVER['REQUEST_URI'];
   $current_page = basename(parse_url($current_uri, PHP_URL_PATH), '.php');
@@ -102,21 +100,17 @@
       <a href="why-us.php" class="<?= $base_classes ?> <?= $current_page === 'why-us' ? 'nav-active' : '' ?>">Why Us</a>
       <a href="team.php" class="<?= $base_classes ?> <?= $current_page === 'team' ? 'nav-active' : '' ?>">Our Team</a>
       <a href="contact.php" class="<?= $base_classes ?> <?= $current_page === 'contact' ? 'nav-active' : '' ?>">Contact</a>
-      <?php if ($dcNyCampaign): ?>
-      <span id="dc-ny-header-chip" class="dc-ny-header-chip hidden" aria-live="polite" title="New Year countdown"></span>
-      <?php endif; ?>
-      <button onclick="openContactPopup()" aria-label="Open Contact Form" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 font-headings text-sm font-bold rounded-full bg-primary hover:bg-primary/90 text-white transition-all duration-200 cursor-pointer shadow-md hover:shadow-primary/20">
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <button onclick="openContactPopup()" aria-label="Open Contact Form" class="hidden lg:inline-flex items-center justify-center gap-2 px-5 py-2.5 font-headings text-sm font-bold rounded-full bg-primary hover:bg-primary/90 text-white transition-all duration-200 cursor-pointer shadow-md hover:shadow-primary/20">
         Let's Talk <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
       </button>
-    </div>
- 
-    <?php if ($dcNyCampaign): ?>
-    <span id="dc-ny-header-chip-mobile" class="dc-ny-header-chip dc-ny-header-chip--mobile lg:hidden hidden" aria-live="polite"></span>
-    <?php endif; ?>
-    <!-- Mobile Menu Icon -->
-    <div id="mobile-menu-btn" role="button" tabindex="0" aria-label="Toggle Navigation Menu" class="lg:hidden text-text-primary cursor-pointer hover:opacity-80 transition-opacity">
+      <!-- Mobile Menu Icon -->
+      <div id="mobile-menu-btn" role="button" tabindex="0" aria-label="Toggle Navigation Menu" class="lg:hidden text-text-primary cursor-pointer hover:opacity-80 transition-opacity">
       <i data-lucide="menu" id="menu-icon" class="w-[24px] h-[24px]"></i>
       <i data-lucide="x" id="close-icon" class="w-[24px] h-[24px] hidden"></i>
+      </div>
     </div>
   </div>
 </nav>

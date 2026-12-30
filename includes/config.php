@@ -24,8 +24,14 @@ $config = [
         'upload_url' => 'assets/uploads',
     ],
     'public_contact' => [
-        // Digits only for wa.me links (no Meta API in this project).
+        // Default true: public site contact matches git canonical (no live config/DB edit needed after deploy).
+        // Local dev: set SITE_CONTACT_CANONICAL=0 or use config.local.php → public_contact.use_canonical_only => false.
+        'use_canonical_only' => filter_var(getenv('SITE_CONTACT_CANONICAL') ?: '1', FILTER_VALIDATE_BOOLEAN),
         'whatsapp_number' => getenv('WHATSAPP_PUBLIC_NUMBER') ?: '',
+        'phone_display' => getenv('SITE_PUBLIC_PHONE') ?: '',
+        'phone_tel' => getenv('SITE_PUBLIC_PHONE_TEL') ?: '',
+        'email' => getenv('SITE_PUBLIC_EMAIL') ?: '',
+        'address' => getenv('SITE_PUBLIC_ADDRESS') ?: '',
     ],
     'external_messaging' => [
         'enabled' => filter_var(getenv('EXTERNAL_MESSAGING_ENABLED') ?: '0', FILTER_VALIDATE_BOOLEAN),
@@ -65,12 +71,28 @@ $config = [
     ],
 ];
 
+// Hostinger live: ../private/ sits beside public_html — survives Git deploy.
+$hostingerPrivateConfig = dirname(__DIR__) . '/../private/digital_creators_config.php';
+$domainPrivateConfig = dirname(__DIR__, 2) . '/private/digital_creators_config.php';
+
 $candidateConfigs = [
-    dirname(__DIR__, 2) . '/private/digital_creators_config.php',
-    dirname(__DIR__) . '/../private/digital_creators_config.php',
+    $hostingerPrivateConfig,
+    $domainPrivateConfig,
     dirname(__DIR__) . '/private/digital_creators_config.php',
-    __DIR__ . '/config.local.php',
 ];
+
+$privateConfigOnServer = false;
+foreach ([$hostingerPrivateConfig, $domainPrivateConfig] as $privatePath) {
+    if (is_file($privatePath) && is_readable($privatePath)) {
+        $privateConfigOnServer = true;
+        break;
+    }
+}
+
+// Never use public_html/config.local.php on live when private config exists (Git deploy wipes public_html).
+if (!$privateConfigOnServer) {
+    $candidateConfigs[] = __DIR__ . '/config.local.php';
+}
 
 foreach ($candidateConfigs as $localConfig) {
     if (!is_file($localConfig) || !is_readable($localConfig)) {

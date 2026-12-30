@@ -3042,7 +3042,7 @@ body:has(#main-nav.scrolled) .portfolio-stack-section {
   color: var(--color-primary, #fd7e14);
 }
 
-/* New Year — modal popup + header countdown (confetti on demand only) */
+/* New Year — modal popup (confetti on demand only) */
 .dc-ny-root {
   position: fixed;
   inset: 0;
@@ -3258,22 +3258,39 @@ body:has(#main-nav.scrolled) .portfolio-stack-section {
 }
 
 .dc-ny-celebrate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
   width: 100%;
-  padding: 0.55rem 0.85rem;
-  border: none;
+  padding: 0.5rem 0.85rem;
   border-radius: 0.75rem;
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 600;
   cursor: pointer;
-  color: #0f172a;
-  background: linear-gradient(90deg, #fbbf24 0%, #fd7e14 55%, #f97316 100%);
-  box-shadow: 0 8px 20px -8px rgba(253, 126, 20, 0.65);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  color: #fef3c7;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(253, 126, 20, 0.45);
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.35);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.dc-ny-celebrate-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fbbf24'%3E%3Ccircle cx='6' cy='6' r='1.5'/%3E%3Ccircle cx='18' cy='5' r='1'/%3E%3Ccircle cx='19' cy='14' r='1.25'/%3E%3Ccircle cx='5' cy='16' r='1'/%3E%3Crect x='11' y='10' width='2' height='5' rx='0.5' transform='rotate(-35 12 12.5)'/%3E%3Cpath d='M12 4v6M12 10l-3 8' stroke='%23fd7e14' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .dc-ny-celebrate-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px -8px rgba(253, 126, 20, 0.75);
+  background: rgba(253, 126, 20, 0.18);
+  border-color: rgba(251, 191, 36, 0.55);
+}
+
+.dc-ny-celebrate-btn.is-firing {
+  pointer-events: none;
+  opacity: 0.85;
+  transform: scale(0.98);
 }
 
 .dc-ny-link-btn {
@@ -3287,41 +3304,6 @@ body:has(#main-nav.scrolled) .portfolio-stack-section {
 .dc-ny-link-btn:hover {
   color: #fff;
   text-decoration: underline;
-}
-
-.dc-ny-header-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-  color: #9a3412;
-  background: linear-gradient(90deg, rgba(254, 243, 199, 0.95), rgba(255, 237, 213, 0.98));
-  border: 1px solid rgba(253, 126, 20, 0.35);
-  box-shadow: 0 2px 8px rgba(253, 126, 20, 0.12);
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
-}
-
-.dc-ny-header-chip::before {
-  content: '✨';
-  font-size: 0.75rem;
-}
-
-.dc-ny-header-chip--mobile {
-  max-width: 7.5rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-right: 0.35rem;
-}
-
-.dc-ny-header-chip.hidden {
-  display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

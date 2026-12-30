@@ -1,4 +1,5 @@
-﻿<!-- Contact Section -->
+﻿<?php require_once __DIR__ . '/../includes/content.php'; ?>
+<!-- Contact Section -->
 <section id="contact"
   class="relative w-full bg-transparent text-text-primary border-t border-slate-200/80 site-section site-section-band home-section-tint-indigo overflow-hidden z-10">
   <!-- Soft ambient glow -->
@@ -25,7 +26,7 @@
           </span>
           <div class="flex flex-col">
             <span class="text-[0.7rem] font-bold text-slate-500 uppercase tracking-wider mb-0.5">Call Us</span>
-            <a href="tel:<?php require_once __DIR__ . '/../includes/content.php'; echo htmlspecialchars(phone_tel()); ?>"
+            <a href="tel:<?php echo htmlspecialchars(phone_tel()); ?>"
               class="text-base font-semibold text-text-primary group-hover:text-primary transition-colors duration-300 break-words">
               <?php echo htmlspecialchars(phones_display()); ?>
             </a>
@@ -39,9 +40,9 @@
           </span>
           <div class="flex flex-col">
             <span class="text-[0.7rem] font-bold text-slate-500 uppercase tracking-wider mb-0.5">Email Support</span>
-            <a href="mailto:<?php echo htmlspecialchars(setting('email', 'info@digitalcreatorss.com')); ?>"
+            <a href="mailto:<?php echo htmlspecialchars(site_email()); ?>"
               class="text-base font-semibold text-text-primary group-hover:text-primary transition-colors duration-300">
-              <?php echo htmlspecialchars(setting('email', 'info@digitalcreatorss.com')); ?>
+              <?php echo htmlspecialchars(site_email()); ?>
             </a>
           </div>
         </div>
@@ -54,7 +55,7 @@
           <div class="flex flex-col">
             <span class="text-[0.7rem] font-bold text-slate-500 uppercase tracking-wider mb-0.5">Location</span>
             <span class="text-base font-semibold text-text-primary">
-              <?php echo htmlspecialchars(setting('address', 'C-84, C Block, Sec-2, Noida, Uttar Pradesh')); ?>
+              <?php echo htmlspecialchars(site_address()); ?>
             </span>
           </div>
         </div>
@@ -94,7 +95,7 @@
             <!-- Phone Number -->
             <div class="flex flex-col gap-1.5">
               <label class="text-[0.7rem] font-bold text-text-secondary uppercase tracking-wider">Phone Number</label>
-              <input type="tel" name="phone" id="form-phone" placeholder="e.g. +91 9999086431"
+              <input type="tel" name="phone" id="form-phone" placeholder="e.g. <?php echo htmlspecialchars(phones_display()); ?>"
                 class="w-full px-4 py-3 bg-white/80 border border-slate-200 rounded-lg font-body text-[0.92rem] text-text-primary placeholder:text-slate-500 focus:outline-none focus:border-primary/80 focus:bg-white focus:ring-1 focus:ring-primary/20 transition-all duration-300" />
               <span id="error-phone" class="text-xs text-red-400 mt-1 font-semibold hidden items-center gap-1">
                 <i data-lucide="alert-circle" class="w-3 h-3"></i> <span>Phone Number is required</span>

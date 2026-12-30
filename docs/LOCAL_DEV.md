@@ -49,4 +49,18 @@ curl.exe -X POST http://localhost:8080/api/contact.php ^
 
 Expected: `{"success":true,...}`
 
+## 6. Production contact details (phone, email, address)
+
+Canonical values live in `includes/site_contact_canonical.php` (same as git).
+
+After each deploy on the live server, sync the database:
+
+```powershell
+php sql\patch_business_phone_settings.php
+```
+
+On **production**, contact details default to git canonical — you do **not** need to change private config for each deploy. See `docs/DEPLOY_HOSTINGER.md`.
+
+Local only (optional): `SITE_CONTACT_CANONICAL=0` or `public_contact.use_canonical_only => false` in `config.local.php` to test admin Settings contact fields.
+
 Optional WhatsJet on local: add `whatsjet` block to `config.local.php` (see example file). Never commit the token.

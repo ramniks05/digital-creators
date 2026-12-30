@@ -362,35 +362,110 @@ function get_testimonials(bool $activeOnly = true): array
     }
 }
 
+require_once __DIR__ . '/site_contact_canonical.php';
+
 function business_phone_display_default(): string
 {
-    return '+91-8368142191';
+    return (string) dc_site_contact_canonical()['phone_1'];
 }
 
 function business_phone_tel_default(): string
 {
-    return '+918368142191';
+    return preg_replace('/[^\d+]/', '', business_phone_display_default()) ?: '+918368142191';
 }
 
 function business_whatsapp_digits_default(): string
 {
-    return '918368142191';
+    return (string) dc_site_contact_canonical()['whatsapp'];
+}
+
+function business_email_default(): string
+{
+    return (string) dc_site_contact_canonical()['email'];
+}
+
+function business_address_default(): string
+{
+    return (string) dc_site_contact_canonical()['address'];
+}
+
+function site_email(): string
+{
+  if (!function_exists('site_contact_use_canonical_only')) {
+      require_once __DIR__ . '/public_contact.php';
+  }
+  if (site_contact_use_canonical_only()) {
+      return business_email_default();
+  }
+  $override = trim((string) (site_contact_public_config()['email'] ?? ''));
+  if ($override !== '') {
+      return $override;
+  }
+
+  return setting('email', business_email_default());
+}
+
+function site_address(): string
+{
+  if (!function_exists('site_contact_use_canonical_only')) {
+      require_once __DIR__ . '/public_contact.php';
+  }
+  if (site_contact_use_canonical_only()) {
+      return business_address_default();
+  }
+  $override = trim((string) (site_contact_public_config()['address'] ?? ''));
+  if ($override !== '') {
+      return $override;
+  }
+
+  return setting('address', business_address_default());
 }
 
 function phones_display(): string
 {
-    $p1 = setting('phone_1', business_phone_display_default());
-    $p2 = trim(setting('phone_2', ''));
-    return trim($p1 . ($p2 !== '' ? ', ' . $p2 : ''));
+  if (!function_exists('site_contact_use_canonical_only')) {
+      require_once __DIR__ . '/public_contact.php';
+  }
+  if (site_contact_use_canonical_only()) {
+      $p1 = business_phone_display_default();
+      $p2 = trim((string) dc_site_contact_canonical()['phone_2']);
+      return trim($p1 . ($p2 !== '' ? ', ' . $p2 : ''));
+  }
+  $pub = site_contact_public_config();
+  $override = trim((string) ($pub['phone_display'] ?? ''));
+  if ($override !== '') {
+      return $override;
+  }
+  $p1 = setting('phone_1', business_phone_display_default());
+  $p2 = trim(setting('phone_2', ''));
+  return trim($p1 . ($p2 !== '' ? ', ' . $p2 : ''));
 }
 
 function phone_tel(): string
 {
-    $raw = preg_replace('/[^\d+]/', '', setting('phone_1', business_phone_tel_default()));
-    if ($raw && $raw[0] !== '+') {
-        $raw = '+' . ltrim($raw, '+');
-    }
-    return $raw ?: business_phone_tel_default();
+  if (!function_exists('site_contact_use_canonical_only')) {
+      require_once __DIR__ . '/public_contact.php';
+  }
+  if (site_contact_use_canonical_only()) {
+      $raw = preg_replace('/[^\d+]/', '', business_phone_tel_default());
+      if ($raw && $raw[0] !== '+') {
+          $raw = '+' . ltrim($raw, '+');
+      }
+      return $raw ?: business_phone_tel_default();
+  }
+  $override = trim((string) (site_contact_public_config()['phone_tel'] ?? ''));
+  if ($override !== '') {
+      $raw = preg_replace('/[^\d+]/', '', $override);
+      if ($raw && $raw[0] !== '+') {
+          $raw = '+' . ltrim($raw, '+');
+      }
+      return $raw;
+  }
+  $raw = preg_replace('/[^\d+]/', '', setting('phone_1', business_phone_tel_default()));
+  if ($raw && $raw[0] !== '+') {
+      $raw = '+' . ltrim($raw, '+');
+  }
+  return $raw ?: business_phone_tel_default();
 }
 
 function whatsapp_number(): string
