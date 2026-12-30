@@ -52,6 +52,7 @@ if (!empty($errors)) {
     exit;
 }
 
+$leadId = 0;
 try {
     require_once dirname(__DIR__) . '/includes/db.php';
     require_once dirname(__DIR__) . '/includes/site_enquiry.php';
@@ -71,19 +72,26 @@ try {
         $stmt->execute([$name, $email, $phone, $service, $message, $budget]);
     }
     $leadId = (int) $pdo->lastInsertId();
-    site_enquiry_after_website_form($leadId, [
-        'name' => $name,
-        'email' => $email,
-        'phone' => $phone,
-        'service' => $service,
-        'message' => $message,
-        'budget' => $budget,
-    ]);
 } catch (Throwable $e) {
     http_response_code(500);
     error_log('Contact form save failed: ' . $e->getMessage());
     echo json_encode(['success' => false, 'errors' => ['form' => 'Could not save your enquiry. Please try again.']]);
     exit;
+}
+
+if ($leadId > 0) {
+    try {
+        site_enquiry_after_website_form($leadId, [
+            'name' => $name,
+            'email' => $email,
+            'phone' => $phone,
+            'service' => $service,
+            'message' => $message,
+            'budget' => $budget,
+        ]);
+    } catch (Throwable $e) {
+        error_log('Contact form post-save failed lead_id=' . $leadId . ': ' . $e->getMessage());
+    }
 }
 
 echo json_encode(['success' => true, 'message' => 'Your message has been sent successfully!']);

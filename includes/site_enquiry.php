@@ -25,14 +25,21 @@ function site_enquiry_leads_columns_ready(PDO $pdo): bool
  */
 function site_enquiry_after_website_form(int $leadId, array $data): void
 {
-    if (whatsjet_config()['enabled']) {
-        whatsjet_send_enquiry_thank_you_template($leadId, $data);
+    try {
+        if (whatsjet_config()['enabled']) {
+            whatsjet_send_enquiry_thank_you_template($leadId, $data);
+
+            return;
+        }
+    } catch (Throwable $e) {
+        error_log('whatsjet: post-save exception lead_id=' . $leadId . ' ' . $e->getMessage());
 
         return;
     }
 
-    $phone = phone_normalize_digits((string) ($data['phone'] ?? ''));
-    external_messaging_post_lead($leadId, [
+    try {
+        $phone = phone_normalize_digits((string) ($data['phone'] ?? ''));
+        external_messaging_post_lead($leadId, [
         'name' => (string) ($data['name'] ?? ''),
         'email' => (string) ($data['email'] ?? ''),
         'phone' => (string) ($data['phone'] ?? ''),
@@ -42,5 +49,8 @@ function site_enquiry_after_website_form(int $leadId, array $data): void
         'message' => (string) ($data['message'] ?? ''),
         'budget' => (string) ($data['budget'] ?? ''),
         'source' => 'website_form',
-    ]);
+        ]);
+    } catch (Throwable $e) {
+        error_log('external_messaging: post-save exception lead_id=' . $leadId . ' ' . $e->getMessage());
+    }
 }
