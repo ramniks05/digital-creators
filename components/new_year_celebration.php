@@ -12,22 +12,17 @@ $isCelebrate = ($ny['phase'] ?? '') === 'celebrate';
   data-target="<?php echo htmlspecialchars($ny['target_iso'], ENT_QUOTES, 'UTF-8'); ?>"
   data-year="<?php echo htmlspecialchars($ny['year'], ENT_QUOTES, 'UTF-8'); ?>"
   data-phase="<?php echo htmlspecialchars($ny['phase'], ENT_QUOTES, 'UTF-8'); ?>">
-  <canvas id="dc-ny-confetti" class="dc-ny-confetti-canvas" aria-hidden="true"></canvas>
+  <canvas id="dc-ny-confetti" class="dc-ny-confetti-canvas" hidden aria-hidden="true"></canvas>
 
-  <button type="button" id="dc-ny-fab" class="dc-ny-fab" aria-label="Open New Year countdown" hidden>
-    <span class="dc-ny-fab-icon" aria-hidden="true">✨</span>
-    <span id="dc-ny-fab-label" class="dc-ny-fab-label"><?php echo $isCelebrate ? '2027!' : 'NY'; ?></span>
-  </button>
-
-  <aside id="dc-ny-panel" class="dc-ny-panel<?php echo $isCelebrate ? ' is-celebrate' : ''; ?>" role="complementary" aria-label="New Year countdown">
-    <div class="dc-ny-panel-inner">
+  <div id="dc-ny-modal" class="dc-ny-modal" role="dialog" aria-modal="true" aria-labelledby="dc-ny-title" hidden>
+    <div class="dc-ny-modal-backdrop" aria-hidden="true"></div>
+    <div class="dc-ny-modal-card<?php echo $isCelebrate ? ' is-celebrate' : ''; ?>">
       <div class="dc-ny-panel-shine" aria-hidden="true"></div>
-      <button type="button" id="dc-ny-minimize" class="dc-ny-icon-btn" aria-label="Minimize">−</button>
-      <button type="button" id="dc-ny-close" class="dc-ny-icon-btn dc-ny-icon-btn-close" aria-label="Dismiss until tomorrow">×</button>
+      <button type="button" id="dc-ny-close" class="dc-ny-icon-btn dc-ny-icon-btn-close" aria-label="Close and show countdown in header">×</button>
 
       <p class="dc-ny-eyebrow">
         <span class="dc-ny-spark" aria-hidden="true"></span>
-        Digital Creatorss
+        New Year with Digital Creatorss
       </p>
       <h2 class="dc-ny-title" id="dc-ny-title">
         <?php echo $isCelebrate ? 'Happy New Year ' . htmlspecialchars($ny['year'], ENT_QUOTES, 'UTF-8') . '!' : 'Countdown to ' . htmlspecialchars($ny['year'], ENT_QUOTES, 'UTF-8'); ?>
@@ -35,7 +30,7 @@ $isCelebrate = ($ny['phase'] ?? '') === 'celebrate';
       <p class="dc-ny-sub" id="dc-ny-sub">
         <?php echo $isCelebrate
             ? 'Wishing you growth, bold projects, and meaningful connections.'
-            : 'Midnight IST — celebrate with us as the year turns.'; ?>
+            : 'Midnight IST — we are cheering the year ahead with you.'; ?>
       </p>
 
       <div id="dc-ny-countdown" class="dc-ny-countdown" <?php echo $isCelebrate ? 'hidden' : ''; ?>>
@@ -62,11 +57,11 @@ $isCelebrate = ($ny['phase'] ?? '') === 'celebrate';
 
       <div class="dc-ny-actions">
         <button type="button" id="dc-ny-celebrate" class="dc-ny-celebrate-btn">
-          <?php echo $isCelebrate ? 'Celebrate again' : 'Launch confetti'; ?>
+          <?php echo $isCelebrate ? 'Celebrate with confetti' : 'Launch confetti'; ?>
         </button>
         <a href="contact.php" class="dc-ny-link-btn">Start a project in <?php echo htmlspecialchars($ny['year'], ENT_QUOTES, 'UTF-8'); ?></a>
       </div>
     </div>
-  </aside>
+  </div>
 </div>
 <script src="assets/js/new-year-celebration.js" defer></script>

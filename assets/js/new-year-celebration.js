@@ -6,8 +6,7 @@
     return;
   }
 
-  var STORAGE_DISMISS = 'dc_ny2027_dismiss_until';
-  var STORAGE_MIN = 'dc_ny2027_minimized';
+  var SESSION_POPUP_CLOSED = 'dc_ny2027_popup_closed';
   var targetIso = root.getAttribute('data-target') || '';
   var year = root.getAttribute('data-year') || '2027';
   var targetMs = Date.parse(targetIso);
@@ -16,68 +15,78 @@
   }
 
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var panel = document.getElementById('dc-ny-panel');
-  var fab = document.getElementById('dc-ny-fab');
+  var modal = document.getElementById('dc-ny-modal');
   var canvas = document.getElementById('dc-ny-confetti');
   var celebrateBtn = document.getElementById('dc-ny-celebrate');
   var titleEl = document.getElementById('dc-ny-title');
   var subEl = document.getElementById('dc-ny-sub');
   var countdownEl = document.getElementById('dc-ny-countdown');
+  var headerChip = document.getElementById('dc-ny-header-chip');
+  var headerChipMobile = document.getElementById('dc-ny-header-chip-mobile');
+  var celebrateAnnounced = false;
 
-  function isDismissed() {
+  var confettiActive = false;
+  var particles = [];
+  var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+  var confettiStopTimer = null;
+
+  root.hidden = false;
+  root.removeAttribute('aria-hidden');
+
+  function pad(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  function popupClosedThisSession() {
     try {
-      var until = parseInt(localStorage.getItem(STORAGE_DISMISS) || '0', 10);
-      return until > Date.now();
+      return sessionStorage.getItem(SESSION_POPUP_CLOSED) === '1';
     } catch (e) {
       return false;
     }
   }
 
-  function dismissForDay() {
-    try {
-      localStorage.setItem(STORAGE_DISMISS, String(Date.now() + 86400000));
-    } catch (e) {}
-    hideAll();
-  }
-
-  function hideAll() {
-    root.hidden = true;
-    root.setAttribute('aria-hidden', 'true');
-  }
-
-  function showWidget() {
-    if (isDismissed()) {
+  function openPopup() {
+    if (!modal) {
       return;
     }
-    root.hidden = false;
-    root.removeAttribute('aria-hidden');
-    var minimized = false;
-    try {
-      minimized = localStorage.getItem(STORAGE_MIN) === '1';
-    } catch (e) {}
-    setMinimized(minimized);
+    modal.hidden = false;
+    modal.classList.add('is-open');
+    document.body.classList.add('overflow-hidden');
   }
 
-  function setMinimized(min) {
-    if (!panel || !fab) {
+  function closePopup() {
+    if (!modal) {
       return;
     }
-    if (min) {
-      panel.classList.add('is-minimized');
-      fab.hidden = false;
-    } else {
-      panel.classList.remove('is-minimized');
-      fab.hidden = true;
-    }
+    modal.hidden = true;
+    modal.classList.remove('is-open');
+    document.body.classList.remove('overflow-hidden');
     try {
-      localStorage.setItem(STORAGE_MIN, min ? '1' : '0');
+      sessionStorage.setItem(SESSION_POPUP_CLOSED, '1');
     } catch (e) {}
+    showHeaderChips(true);
+    stopConfetti();
   }
 
-  /* ---- Confetti (lightweight canvas) ---- */
-  var confettiActive = false;
-  var particles = [];
-  var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+  function showHeaderChips(show) {
+    [headerChip, headerChipMobile].forEach(function (el) {
+      if (!el) {
+        return;
+      }
+      if (show) {
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    });
+  }
+
+  function headerLabel(parts) {
+    if (root.getAttribute('data-phase') === 'celebrate') {
+      return 'Happy ' + year;
+    }
+    return parts.d + 'd ' + parts.h + ':' + parts.m + ':' + parts.s;
+  }
 
   function resizeCanvas() {
     if (!canvas) {
@@ -87,34 +96,50 @@
     canvas.height = window.innerHeight;
   }
 
+  function stopConfetti() {
+    particles = [];
+    confettiActive = false;
+    if (confettiStopTimer) {
+      window.clearTimeout(confettiStopTimer);
+      confettiStopTimer = null;
+    }
+    if (ctx && canvas) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    if (canvas) {
+      canvas.hidden = true;
+    }
+  }
+
   function spawnBurst(count) {
-    if (!ctx || prefersReducedMotion) {
+    if (!ctx || prefersReducedMotion || !canvas) {
       return;
     }
-    var colors = ['#fd7e14', '#25d366', '#128c7e', '#fbbf24', '#e879f9', '#38bdf8', '#ffffff'];
+    stopConfetti();
+    canvas.hidden = false;
+    resizeCanvas();
+    var colors = ['#fd7e14', '#25d366', '#128c7e', '#fbbf24', '#e879f9', '#38bdf8'];
     for (var i = 0; i < count; i++) {
       particles.push({
-        x: window.innerWidth * (0.35 + Math.random() * 0.3),
-        y: window.innerHeight * 0.35,
-        vx: (Math.random() - 0.5) * 10,
-        vy: Math.random() * -12 - 4,
-        w: 4 + Math.random() * 6,
-        h: 6 + Math.random() * 8,
+        x: window.innerWidth * (0.2 + Math.random() * 0.6),
+        y: window.innerHeight * 0.28,
+        vx: (Math.random() - 0.5) * 9,
+        vy: Math.random() * -11 - 3,
+        w: 4 + Math.random() * 5,
+        h: 5 + Math.random() * 7,
         rot: Math.random() * Math.PI,
-        vr: (Math.random() - 0.5) * 0.25,
+        vr: (Math.random() - 0.5) * 0.2,
         color: colors[Math.floor(Math.random() * colors.length)],
         life: 1,
       });
     }
-    if (!confettiActive) {
-      confettiActive = true;
-      tickConfetti();
-    }
+    confettiActive = true;
+    confettiStopTimer = window.setTimeout(stopConfetti, 4500);
+    requestAnimationFrame(tickConfetti);
   }
 
   function tickConfetti() {
-    if (!ctx || !canvas) {
-      confettiActive = false;
+    if (!confettiActive || !ctx || !canvas) {
       return;
     }
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -123,9 +148,9 @@
       var p = particles[i];
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.22;
+      p.vy += 0.2;
       p.rot += p.vr;
-      p.life -= 0.008;
+      p.life -= 0.012;
       if (p.life <= 0) {
         continue;
       }
@@ -133,7 +158,7 @@
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
-      ctx.globalAlpha = Math.min(1, p.life + 0.2);
+      ctx.globalAlpha = Math.min(1, p.life + 0.15);
       ctx.fillStyle = p.color;
       ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
       ctx.restore();
@@ -141,19 +166,19 @@
     particles = particles.filter(function (p) {
       return p.life > 0;
     });
-    if (alive > 0) {
+    if (alive > 0 && confettiActive) {
       requestAnimationFrame(tickConfetti);
     } else {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      confettiActive = false;
+      stopConfetti();
     }
   }
 
-  function pad(n) {
-    return n < 10 ? '0' + n : String(n);
-  }
-
   function enterCelebrateMode() {
+    if (celebrateAnnounced) {
+      return;
+    }
+    celebrateAnnounced = true;
+    root.setAttribute('data-phase', 'celebrate');
     if (titleEl) {
       titleEl.textContent = 'Happy New Year ' + year + '!';
     }
@@ -164,19 +189,25 @@
       countdownEl.hidden = true;
     }
     if (celebrateBtn) {
-      celebrateBtn.textContent = 'Celebrate again';
+      celebrateBtn.textContent = 'Celebrate with confetti';
     }
-    root.setAttribute('data-phase', 'celebrate');
-    panel && panel.classList.add('is-celebrate');
-    spawnBurst(120);
+    var card = document.querySelector('.dc-ny-modal-card');
+    if (card) {
+      card.classList.add('is-celebrate');
+    }
   }
 
   function updateCountdown() {
     var now = Date.now();
     var diff = targetMs - now;
     if (diff <= 0) {
-      if (root.getAttribute('data-phase') !== 'celebrate') {
-        enterCelebrateMode();
+      enterCelebrateMode();
+      var label = headerLabel({ d: 0, h: '00', m: '00', s: '00' });
+      if (headerChip) {
+        headerChip.textContent = label;
+      }
+      if (headerChipMobile) {
+        headerChipMobile.textContent = label;
       }
       return;
     }
@@ -187,72 +218,70 @@
     sec -= hrs * 3600;
     var mins = Math.floor(sec / 60);
     sec -= mins * 60;
+
+    var parts = { d: days, h: pad(hrs), m: pad(mins), s: pad(sec) };
     var dEl = document.getElementById('dc-ny-days');
     var hEl = document.getElementById('dc-ny-hours');
     var mEl = document.getElementById('dc-ny-mins');
     var sEl = document.getElementById('dc-ny-secs');
-    if (dEl) {
+    if (dEl && dEl.textContent !== pad(days)) {
       dEl.textContent = pad(days);
     }
-    if (hEl) {
-      hEl.textContent = pad(hrs);
+    if (hEl && hEl.textContent !== parts.h) {
+      hEl.textContent = parts.h;
     }
-    if (mEl) {
-      mEl.textContent = pad(mins);
+    if (mEl && mEl.textContent !== parts.m) {
+      mEl.textContent = parts.m;
     }
-    if (sEl) {
-      sEl.textContent = pad(sec);
+    if (sEl && sEl.textContent !== parts.s) {
+      sEl.textContent = parts.s;
     }
-    var fabLabel = document.getElementById('dc-ny-fab-label');
-    if (fabLabel && days < 2) {
-      fabLabel.textContent = pad(hrs) + ':' + pad(mins);
+
+    var label = headerLabel(parts);
+    if (headerChip) {
+      headerChip.textContent = label;
+    }
+    if (headerChipMobile) {
+      headerChipMobile.textContent = label;
     }
   }
 
-  function onCelebrateClick() {
-    spawnBurst(100);
-  }
-
-  document.getElementById('dc-ny-close')?.addEventListener('click', dismissForDay);
-  document.getElementById('dc-ny-minimize')?.addEventListener('click', function () {
-    setMinimized(true);
-  });
-  fab?.addEventListener('click', function () {
-    setMinimized(false);
-  });
-  celebrateBtn?.addEventListener('click', onCelebrateClick);
-
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-  showWidget();
-
-  function maybeAutoConfetti() {
-    if (prefersReducedMotion) {
+  var autoOpenDone = false;
+  function tryAutoOpenPopup() {
+    if (autoOpenDone) {
       return;
     }
-    try {
-      if (sessionStorage.getItem('dc_ny2027_auto_confetti')) {
-        return;
-      }
-      sessionStorage.setItem('dc_ny2027_auto_confetti', '1');
-    } catch (e) {}
-    var phase = root.getAttribute('data-phase');
-    var diff = targetMs - Date.now();
-    if (phase === 'celebrate' || (diff > 0 && diff < 172800000)) {
-      window.setTimeout(function () {
-        spawnBurst(80);
-      }, 600);
+    autoOpenDone = true;
+    if (popupClosedThisSession()) {
+      showHeaderChips(true);
+      return;
     }
+    showHeaderChips(false);
+    window.setTimeout(openPopup, 700);
   }
 
-  document.addEventListener('dc:page-ready', maybeAutoConfetti);
-  if (document.readyState === 'complete') {
-    window.setTimeout(maybeAutoConfetti, 2500);
+  document.getElementById('dc-ny-close')?.addEventListener('click', closePopup);
+  celebrateBtn?.addEventListener('click', function () {
+    spawnBurst(90);
+  });
+
+  window.addEventListener('resize', function () {
+    if (confettiActive) {
+      resizeCanvas();
+    }
+  });
+
+  updateCountdown();
+  window.setInterval(updateCountdown, 1000);
+
+  if (popupClosedThisSession()) {
+    showHeaderChips(true);
   } else {
-    window.addEventListener('load', function () {
-      window.setTimeout(maybeAutoConfetti, 2500);
-    });
+    if (document.readyState === 'complete') {
+      tryAutoOpenPopup();
+    } else {
+      window.addEventListener('load', tryAutoOpenPopup);
+    }
+    document.addEventListener('dc:page-ready', tryAutoOpenPopup);
   }
 })();
