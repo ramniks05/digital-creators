@@ -249,4 +249,5 @@
   }
 </script>
 
+<?php include __DIR__ . '/new_year_celebration.php'; ?>
 <?php include __DIR__ . '/contact-popup.php'; ?>

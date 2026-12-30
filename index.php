@@ -142,6 +142,7 @@
         // Session storage to show loader only once per session
         if (sessionStorage.getItem('intro_seen_v2')) {
           preloader.remove();
+          document.dispatchEvent(new CustomEvent('dc:page-ready'));
           heroTl.play();
         } else {
           sessionStorage.setItem('intro_seen_v2', 'true');
@@ -213,12 +214,14 @@
               preloader.remove();
               if (window.lenis) window.lenis.start();
               document.body.classList.remove('overflow-hidden');
+              document.dispatchEvent(new CustomEvent('dc:page-ready'));
               heroTl.play();
             }
           }, '-=0.08');
         }
       } else {
         // If preloader element not present, run entrance animation immediately
+        document.dispatchEvent(new CustomEvent('dc:page-ready'));
         heroTl.play();
       }
 

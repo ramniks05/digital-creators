@@ -59,6 +59,7 @@
       if (window.lenis && typeof window.lenis.start === 'function') {
         window.lenis.start();
       }
+      document.dispatchEvent(new CustomEvent('dc:page-ready'));
     };
 
     window.releaseIntroPreloader = revealPage;
