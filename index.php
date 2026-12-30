@@ -26,6 +26,9 @@
       <!-- Hero Section -->
       <?php include 'components/hero.php'; ?>
 
+      <!-- Hosted SaaS: SmartBiz + WhatsApp portal -->
+      <?php include 'components/platforms_showcase.php'; ?>
+
       <!-- Ready demo products -->
       <?php include 'components/products_teaser.php'; ?>
 

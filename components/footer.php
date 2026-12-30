@@ -1,5 +1,8 @@
 <?php
 require_once __DIR__ . '/../includes/content.php';
+require_once __DIR__ . '/../includes/product_platforms.php';
+$dcSmartbizUrl = (dc_platform_by_id('smartbiz')['url'] ?? 'https://smartbiz.digitalcreatorss.com/');
+$dcWhatsappPortalUrl = (dc_platform_by_id('whatsapp')['url'] ?? 'https://whatsapp.digitalcreatorss.com/');
 $footerServices = array_slice(get_services(), 0, 6);
 $email = setting('email', 'info@digitalcreatorss.com');
 $address = setting('address', 'C-84, C Block, Sec-2, Noida, Uttar Pradesh');
@@ -8,6 +11,7 @@ $whatsapp = whatsapp_number();
 $quickLinks = [
     ['href' => 'index.php', 'label' => 'Home', 'icon' => 'home'],
     ['href' => 'services.php', 'label' => 'Services', 'icon' => 'layers'],
+    ['href' => 'index.php#platforms', 'label' => 'Platforms', 'icon' => 'rocket'],
     ['href' => 'products.php', 'label' => 'Products', 'icon' => 'package'],
     ['href' => 'work.php', 'label' => 'Portfolio', 'icon' => 'briefcase'],
     ['href' => 'why-us.php', 'label' => 'Why Us', 'icon' => 'award'],
@@ -185,9 +189,23 @@ $capabilityPills = [
             <li><a href="services.php" class="footer-link-advanced"><i data-lucide="chevron-right" class="footer-link-icon w-3.5 h-3.5"></i><span>Cloud Hosting</span><i data-lucide="arrow-up-right" class="footer-link-arrow w-3.5 h-3.5"></i></a></li>
           <?php endif; ?>
           <li>
-            <a href="whatsapp-business-api.php" class="footer-link-advanced">
+            <a href="<?php echo htmlspecialchars($dcSmartbizUrl, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="footer-link-advanced">
+              <i data-lucide="utensils-crossed" class="footer-link-icon w-3.5 h-3.5"></i>
+              <span>DC SmartBiz AI</span>
+              <i data-lucide="arrow-up-right" class="footer-link-arrow w-3.5 h-3.5"></i>
+            </a>
+          </li>
+          <li>
+            <a href="<?php echo htmlspecialchars($dcWhatsappPortalUrl, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="footer-link-advanced">
               <i data-lucide="message-circle" class="footer-link-icon w-3.5 h-3.5"></i>
-              <span>WhatsApp Business API</span>
+              <span>WhatsApp portal</span>
+              <i data-lucide="arrow-up-right" class="footer-link-arrow w-3.5 h-3.5"></i>
+            </a>
+          </li>
+          <li>
+            <a href="whatsapp-business-api.php" class="footer-link-advanced">
+              <i data-lucide="plug" class="footer-link-icon w-3.5 h-3.5"></i>
+              <span>WhatsApp integration service</span>
               <i data-lucide="arrow-up-right" class="footer-link-arrow w-3.5 h-3.5"></i>
             </a>
           </li>

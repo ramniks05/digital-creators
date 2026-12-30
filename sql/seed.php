@@ -62,6 +62,8 @@ $settings = [
     'email' => 'info@digitalcreatorss.com',
     'address' => 'C-84, C Block, Sec-2, Noida, Uttar Pardesh',
     'whatsapp' => '918368142191',
+    'platform_smartbiz_url' => 'https://smartbiz.digitalcreatorss.com/',
+    'platform_whatsapp_url' => 'https://whatsapp.digitalcreatorss.com/',
     'footer_blurb' => 'We engineer high-performance web applications, cloud hosting, and managed server infrastructure that keeps your business online and scalable.',
 ];
 $insSet = $pdo->prepare('INSERT INTO settings (setting_key, setting_value) VALUES (?, ?)');

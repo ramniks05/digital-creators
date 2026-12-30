@@ -14,6 +14,8 @@ $keys = [
     'email' => 'Email',
     'address' => 'Address',
     'footer_blurb' => 'Footer blurb',
+    'platform_smartbiz_url' => 'DC SmartBiz URL (homepage Platforms section)',
+    'platform_whatsapp_url' => 'WhatsApp portal URL (homepage Platforms section)',
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

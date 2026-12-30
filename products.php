@@ -39,6 +39,11 @@
         </div>
       </section>
 
+      <?php
+      $platforms_compact = true;
+      include __DIR__ . '/components/platforms_showcase.php';
+      ?>
+
       <?php if ($featured): ?>
         <!-- Featured sample -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 mb-12 sm:mb-16" id="featured-product">

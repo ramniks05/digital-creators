@@ -108,8 +108,8 @@ unset($slide);
         <a href="contact.php" class="btn-primary">
           Start Your Project <i data-lucide="arrow-right" class="w-[18px] h-[18px]"></i>
         </a>
-        <a href="services.php" class="btn-secondary">
-          Explore Services
+        <a href="#platforms" class="btn-secondary">
+          Our platforms
         </a>
       </div>
 
@@ -187,7 +187,7 @@ unset($slide);
 
     <div class="hero-cta-group flex flex-col sm:flex-row gap-2.5 sm:gap-3 w-full opacity-0">
       <a href="contact.php" class="btn-primary justify-center py-3">Start Your Project</a>
-      <a href="services.php" class="btn-secondary justify-center py-3">Explore Services</a>
+      <a href="#platforms" class="btn-secondary justify-center py-3">Our platforms</a>
     </div>
 
     <ul class="hero-stats hero-features flex flex-wrap gap-2 list-none p-0">

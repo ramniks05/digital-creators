@@ -34,6 +34,14 @@ $config = [
         'platform_url' => getenv('EXTERNAL_MESSAGING_PLATFORM_URL') ?: '',
         'timeout_seconds' => 10,
     ],
+    'platforms' => [
+        'smartbiz' => [
+            'url' => getenv('PLATFORM_SMARTBIZ_URL') ?: 'https://smartbiz.digitalcreatorss.com/',
+        ],
+        'whatsapp' => [
+            'url' => getenv('PLATFORM_WHATSAPP_URL') ?: 'https://whatsapp.digitalcreatorss.com/',
+        ],
+    ],
     'whatsjet' => [
         'api_base' => getenv('WHATSJET_API_BASE') ?: '',
         'vendor_uid' => getenv('WHATSJET_VENDOR_UID') ?: '',

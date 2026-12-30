@@ -2934,3 +2934,110 @@ body:has(#main-nav.scrolled) .portfolio-stack-section {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
 }
+
+/* Homepage — hosted platforms (SmartBiz + WhatsApp portal) */
+.dc-platforms-section.home-section-tint-warm {
+  background: linear-gradient(180deg, rgba(253, 126, 20, 0.04) 0%, rgba(255, 255, 255, 0) 45%);
+}
+
+.dc-platform-card {
+  position: relative;
+  border-radius: 1.25rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 40px -28px rgba(15, 23, 42, 0.2);
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.dc-platform-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 22px 48px -26px rgba(15, 23, 42, 0.22);
+}
+
+.dc-platform-card--orange:hover {
+  border-color: rgba(253, 126, 20, 0.35);
+}
+
+.dc-platform-card--emerald:hover {
+  border-color: rgba(18, 140, 126, 0.35);
+}
+
+.dc-platform-card-accent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+}
+
+.dc-platform-card--orange .dc-platform-card-accent {
+  background: linear-gradient(180deg, #fd7e14 0%, #f97316 100%);
+}
+
+.dc-platform-card--emerald .dc-platform-card-accent {
+  background: linear-gradient(180deg, #25d366 0%, #128c7e 100%);
+}
+
+.dc-platform-card-body {
+  padding-left: 1.35rem;
+}
+
+.dc-platform-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: var(--color-text-primary);
+}
+
+.dc-platform-card--orange .dc-platform-icon-wrap {
+  color: #c2410c;
+  background: rgba(253, 126, 20, 0.1);
+  border-color: rgba(253, 126, 20, 0.2);
+}
+
+.dc-platform-card--emerald .dc-platform-icon-wrap {
+  color: #0f766e;
+  background: rgba(37, 211, 102, 0.1);
+  border-color: rgba(18, 140, 126, 0.22);
+}
+
+.dc-platform-eyebrow {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.dc-platform-features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dc-platform-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.dc-platform-features li i {
+  margin-top: 0.15rem;
+  color: #128c7e;
+}
+
+.dc-platform-card--orange .dc-platform-features li i {
+  color: var(--color-primary, #fd7e14);
+}
